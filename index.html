@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interaktywny quiz z mechaniki kwantowej i topologii: 30 pytań, zadania rachunkowe, automatyczna ocena i wyjaśnienia.">
+<title>QuantumLab Quiz — Mechanika kwantowa</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1521;--panel:#122131;--panel2:#172b3e;--line:#30465d;--ink:#eef5fc;--muted:#a9bdd0;--accent:#69e3cb;--correct:#84e4b7;--bad:#ffacb4;--amber:#f5c984;--blue:#8eb4fd;--violet:#c3b6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+[hidden]{display:none!important}
+a{color:var(--accent);text-underline-offset:.2em}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button:disabled{opacity:.42;cursor:not-allowed}
+.top{border-bottom:1px solid var(--line);background:#0d1927;position:sticky;top:0;z-index:10}
+.top-inner{max-width:1220px;margin:auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.05em;display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+.brand-mark{height:34px;width:34px;display:grid;place-items:center;line-height:1;font-family:Georgia,serif;font-size:26px;color:var(--accent);background:#173f42;border:1px solid #477f7c;border-radius:8px}
+.accent{color:var(--accent)}
+.brand-slash{color:var(--muted);font-weight:500;letter-spacing:0;font-size:13px;margin-left:4px}
+.top-right{display:flex;align-items:center;gap:10px}
+.top-right span{font-size:12px;color:var(--muted)}
+main{max-width:1220px;margin:auto;padding:32px 28px 50px}
+button,.button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:10px 15px;min-height:40px;font-size:13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .16s ease,border-color .16s ease}
+button:hover:not(:disabled),.button:hover{background:#29445b;border-color:#7899b2}
+button.primary{background:var(--accent);color:#103b36;border-color:var(--accent);font-weight:750}
+button.primary:hover:not(:disabled){background:#a7f3e5;border-color:#a7f3e5}
+button.secondary{background:transparent}
+.hero{background:radial-gradient(ellipse at 87% 15%,#2b4a654f,transparent 58%),linear-gradient(140deg,#172e3b,#101f31 68%);border:1px solid #3b5667;border-radius:20px;padding:40px;display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center;overflow:hidden}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--accent);margin:0 0 11px}
+.hero h1{font-size:clamp(35px,5.4vw,65px);font-weight:660;letter-spacing:-.059em;line-height:1.07;margin:0}
+.lead{color:var(--muted);font-size:16px;max-width:540px;margin:17px 0 20px}
+.hero-facts{display:flex;gap:15px 25px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:18px 0 0}
+.hero-facts strong{color:var(--ink);font-size:18px;margin-right:3px}
+.hero-equation{min-width:0;background:#0d1a2aab;border:1px solid #456076;border-radius:14px;padding:23px}
+.bell-label{font-size:12px;color:var(--muted);margin:0 0 12px}
+.bell-hero{font:clamp(18px,2.4vw,28px)/1.5 Georgia,"Times New Roman",serif;color:#dfeefd;white-space:normal}
+.bell-graph{margin:20px 0 10px;display:flex;gap:14px;align-items:center;justify-content:center}
+.bell-node{display:grid;place-items:center;gap:4px;flex:0 1 95px;min-width:65px;aspect-ratio:1;border:1px solid #6596ad;background:radial-gradient(circle,#244a58,#162638);border-radius:50%;font-family:Georgia,serif;font-size:32px;line-height:1}
+.bell-node small{font:11px system-ui;color:var(--muted)}
+.bell-link{flex:1;max-width:80px;position:relative;border-top:2px dashed #69e3cb;align-self:center}
+.bell-link::after{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.bell-note{color:var(--muted);font-size:12px;margin:0}
+.setup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:18px;margin-top:22px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;min-width:0}
+h2,h3{letter-spacing:-.025em;line-height:1.3;margin:0;font-weight:650}
+h2{font-size:24px}h3{font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}
+.topic{border:1px solid var(--line);background:#102030;display:flex;gap:11px;align-items:start;padding:12px;border-radius:9px;min-width:0}
+.topic-symbol{color:var(--accent);font:21px/1.4 Georgia,serif;width:35px;flex:none;text-align:center}
+.topic strong{font-size:13px;font-weight:650;display:block;line-height:1.3}
+.topic span:last-child{font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.settings{display:flex;flex-direction:column;gap:17px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:13px;font-weight:650;margin-bottom:8px}
+.choice-mode{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.choice-mode:has(input:checked){border-color:var(--accent);background:#183941}
+.choice-mode input,.check-row input{accent-color:var(--accent)}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.wide{width:100%}
+.setup p{margin:8px 0 0}
+.quiz-shell{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:18px;align-items:start}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.quiz-head h2{font-size:23px}
+.pill{display:inline-flex;padding:4px 9px;border-radius:6px;background:#1a3b44;color:var(--accent);font-size:11px;font-weight:650}
+.progress-track{height:7px;background:#28394c;border-radius:9px;overflow:hidden;flex:1;min-width:50px}
+.progress-track>i{background:var(--accent);height:100%;display:block;width:0;transition:width .22s}
+.progress-line{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:15px}
+.question{min-height:430px;padding:25px;animation:appear .24s ease}
+@keyframes appear{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.q-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px;align-items:center}
+.q-meta span{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 8px;border-radius:6px}
+.q-meta span:first-child{color:var(--accent);border-color:#4c887e}
+.q-title{font-size:clamp(19px,2.1vw,25px);font-weight:630;line-height:1.44;letter-spacing:-.02em;margin:0 0 13px}
+.formula{padding:14px 15px;border:1px solid #3c5269;border-left:3px solid var(--accent);border-radius:7px;background:#0a1828;color:#e5eff9;font:clamp(16px,1.65vw,20px)/1.55 Cambria,Georgia,"Times New Roman",serif;overflow-wrap:anywhere;margin:13px 0 17px}
+.instructions{font-size:12px;color:var(--muted);margin:0 0 10px}
+.answers{display:grid;gap:9px;margin:8px 0 16px}
+.answer-option{position:relative;display:grid;grid-template-columns:20px 1fr;align-items:center;gap:13px;padding:13px 14px;min-height:52px;border:1px solid #3b5269;background:#102031;border-radius:9px;cursor:pointer;line-height:1.5;font-size:14px;transition:background .13s,border-color .13s}
+.answer-option:hover{background:#1b3347}
+.answer-option:has(input:checked){border-color:var(--accent);background:#173a3e}
+.answer-option input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.answer-option.correct{border-color:var(--correct);background:#173c36}
+.answer-option.wrong{border-color:var(--bad);background:#432c39}
+.answer-option.locked{cursor:default}
+.answer-option .option-status{display:inline-block;margin-left:5px;font-size:11px;font-weight:700;color:var(--correct)}
+.answer-option.wrong .option-status{color:var(--bad)}
+.numeric-label{display:block;color:var(--muted);font-size:13px;margin:6px 0}
+.number-box{font-size:19px;width:min(100%,340px);border:1px solid #5b778c;background:#0b1928;color:var(--ink);border-radius:8px;padding:11px 14px}
+.number-box[readonly]{background:#102333}
+.number-help{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.match-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,1fr);align-items:center;gap:12px;padding:12px;background:#102031;border:1px solid #3b5269;border-radius:8px}
+.match-row label{font-size:14px;line-height:1.4}
+.match-row select{min-width:0;width:100%;max-width:100%;border:1px solid #53718b;border-radius:7px;background:#142b40;color:var(--ink);padding:9px;font-size:13px}
+.match-row.correct{border-color:var(--correct)}.match-row.wrong{border-color:var(--bad)}
+.match-detail{color:var(--muted);font-size:12px;grid-column:1/-1}
+.error{color:var(--bad);font-size:13px;margin:8px 0}
+.feedback{border:1px solid var(--line);border-radius:10px;padding:16px;background:#0f1d2c;margin:15px 0}
+.feedback.good{border-color:#4d9b7f;background:#15342e}
+.feedback.bad{border-color:#9c5c6e;background:#342632}
+.feedback h3{font-size:16px;margin:0 0 8px}
+.feedback.good h3{color:var(--correct)}.feedback.bad h3{color:var(--bad)}
+.feedback p{margin:7px 0;font-size:13px}
+.derivation{padding:9px 12px;background:#0c1b2b;border-radius:6px;border-left:2px solid #7594ad;font:16px/1.65 Cambria,Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.derivation div+div{margin-top:3px}
+.question-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.actions-left,.actions-right{display:flex;gap:8px;flex-wrap:wrap}
+.sidebar{position:sticky;top:83px}
+.sidebar h3{margin-bottom:12px}
+.score-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
+.score-tile{padding:10px;border:1px solid var(--line);border-radius:8px;background:#0d1a2a}
+.score-tile span{display:block;color:var(--muted);font-size:11px}
+.score-tile strong{font-size:25px;line-height:1.25;font-variant-numeric:tabular-nums}
+.score-tile:first-child strong{color:var(--correct)}
+.nav-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:8px 0 12px}
+.nav-btn{min-height:35px;padding:6px 3px;border-radius:7px;font-size:12px;font-variant-numeric:tabular-nums;background:#1c2f42;color:var(--muted)}
+.nav-btn.current{outline:2px solid var(--blue);outline-offset:1px;color:var(--ink)}
+.nav-btn.done-good{color:#112e24;border-color:#62bb93;background:var(--correct)}
+.nav-btn.done-bad{color:#44232e;background:var(--bad);border-color:#ba6576}
+.nav-btn.draft{border-color:var(--amber);color:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:10px;color:var(--muted);margin:12px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;display:inline-block;border-radius:2px;background:#557089}
+.legend i.good{background:var(--correct)}.legend i.bad{background:var(--bad)}.legend i.draft{background:var(--amber)}
+.result-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:radial-gradient(ellipse at 90% 30%,#28515288,transparent 70%),var(--panel);padding:27px}
+.result-header h2{font-size:clamp(25px,3vw,34px);line-height:1.2}
+.result-header p{margin:10px 0 0}
+.score-ring{--progress:0deg;position:relative;width:138px;height:138px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--progress),#2c4156 0);isolation:isolate}
+.score-ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#102436;z-index:-1}
+.score-ring strong{font-size:30px;letter-spacing:-.05em;font-weight:700}
+.result-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.result-metric{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;font-size:12px;color:var(--muted)}
+.result-metric strong{display:block;font-size:27px;color:var(--ink);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.result-metric.good strong{color:var(--correct)}.result-metric.bad strong{color:var(--bad)}
+.results-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:15px;margin-top:16px;align-items:start}
+.topic-result{margin:14px 0}
+.topic-result-line{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px}
+.topic-result-line strong{white-space:nowrap;color:var(--accent)}
+.topic-result .progress-track{height:6px}
+.review{margin-top:19px}
+.review-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.review-toolbar select{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:7px 12px;border-radius:7px;font-size:13px}
+details.review-item{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:9px 0;overflow:hidden}
+details.review-item summary{padding:14px 16px;cursor:pointer;list-style-position:inside;color:var(--ink);font-size:14px;line-height:1.4}
+.review-item.good summary{border-left:3px solid var(--correct)}.review-item.bad summary{border-left:3px solid var(--bad)}.review-item.skipped summary{border-left:3px solid var(--amber)}
+.review-body{padding:0 16px 16px}
+.review-body p{margin:7px 0;font-size:13px}
+.source-footer{max-width:1220px;margin:auto;border-top:1px solid var(--line);padding:22px 28px 28px;color:var(--muted);font-size:12px}
+.source-footer h3{font-size:14px;margin-bottom:9px;color:var(--ink)}
+.source-footer a{display:inline-block;margin-right:17px;margin-bottom:5px}
+@media(max-width:900px){.hero{padding:26px;gap:18px}.setup{grid-template-columns:1fr}.quiz-shell{grid-template-columns:minmax(0,1fr) 230px}.card{padding:18px}.question{padding:21px}.results-body{grid-template-columns:1fr}}
+@media(max-width:680px){main{padding:19px 13px 32px}.top-inner{padding:11px 13px}.top-right span{display:none}.brand{font-size:19px}.hero{grid-template-columns:1fr;padding:22px;gap:22px}.hero-equation{padding:17px}.hero h1{font-size:38px}.topics{grid-template-columns:1fr}.quiz-shell{grid-template-columns:1fr}.sidebar{position:static;grid-row:2}.quiz-head{align-items:flex-start}.quiz-head h2{font-size:19px}.question{min-height:0;padding:17px}.question-actions{justify-content:stretch}.actions-right{margin-left:auto}.nav-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.match-row{grid-template-columns:1fr}.result-header{padding:20px}.score-ring{width:110px;height:110px}.score-ring strong{font-size:24px}.result-metrics{gap:7px}.result-metric{padding:10px 9px}.result-metric strong{font-size:23px}.source-footer{padding:18px 14px}.top-right button{font-size:11px;padding:7px 8px;min-height:34px}}
+@media(max-width:360px){.brand-slash{display:none}.actions-right,.actions-left{width:100%}.actions-right button,.actions-left button{flex:1}.q-meta span{font-size:10px}.score-ring{width:96px;height:96px}.hero h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" id="homeLink" href="#"><span class="brand-mark">Ψ</span><span>Quantum<span class="accent">Lab</span></span><span class="brand-slash">/ Quiz</span></a>
+    <div class="top-right"><span>Mechanika kwantowa · PL</span><button class="secondary" id="topRestart" type="button" hidden>Nowa próba</button></div>
+  </div>
+</header>
+<main>
+<section id="welcome" aria-labelledby="welcomeTitle">
+    <div class="hero">
+      <div><p class="eyebrow">Test wiedzy · poziom akademicki</p><h1 id="welcomeTitle">Mechanika<br><span class="accent">kwantowa.</span></h1><p class="lead">Sprawdź, czy rozumiesz formalizm matematyczny, splątanie kwantowe i topologiczne własności fazy.</p><div class="hero-facts"><span><strong>30</strong> pytań</span><span><strong>6</strong> obszarów</span><span><strong>4</strong> typy zadań</span></div></div>
+      <div class="hero-equation"><p class="bell-label">Stan Bella · przykład splątania</p><div class="bell-hero">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2</div><div class="bell-graph" aria-hidden="true"><div class="bell-node">A<small>ρ_A = I/2</small></div><div class="bell-link"></div><div class="bell-node">B<small>ρ_B = I/2</small></div></div><p class="bell-note">Rząd Schmidta = 2 &nbsp; · &nbsp; entropia splątania = 1 bit</p></div>
+    </div>
+    <div class="setup">
+      <section class="card"><h2>Zakres materiału</h2><p class="muted small">Pytania pojęciowe, obliczeniowe i wymagające rozumowania.</p><div class="topics" id="topicCards"></div></section>
+      <section class="card settings"><h2>Rozpocznij quiz</h2><fieldset><legend>Długość próby</legend><label class="choice-mode"><input type="radio" name="length" value="30" checked> Pełny test — 30 pytań</label><label class="choice-mode"><input type="radio" name="length" value="15"> Krótki test — 15 losowych pytań</label></fieldset>
+      <label class="check-row"><input id="shuffle" type="checkbox" checked> Losowa kolejność pytań i odpowiedzi</label><p class="small muted">Pytania są oceniane po naciśnięciu „Sprawdź”. Możesz przechodzić do innych pytań i wrócić przed oceną. Każde pytanie daje maksymalnie 1 punkt; zadania wielokrotnego wyboru i dopasowania wymagają pełnej poprawności. Bez limitu czasu.</p><button class="primary wide" type="button" id="startBtn">Rozpocznij quiz →</button></section>
+    </div>
+</section>
+<section id="testView" hidden aria-labelledby="testTitle">
+    <div class="quiz-head"><h2 id="testTitle">Twoja próba</h2><span class="pill" id="qCounter">Pytanie 1/30</span></div>
+    <div class="progress-line"><span id="progressLabel">Sprawdzono 0 z 30</span><div class="progress-track" role="progressbar" aria-label="Sprawdzone pytania" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBar"><i id="progressFill"></i></div></div>
+    <div class="quiz-shell">
+      <div class="card question" id="questionCard">
+        <div class="q-meta" id="qMeta"></div>
+        <h2 class="q-title" id="qTitle" tabindex="-1"></h2>
+        <div class="formula" id="qFormula" hidden></div>
+        <p class="instructions" id="qInstructions"></p>
+        <form id="answerForm" novalidate><div class="answers" id="answers"></div><p class="error" id="validation" role="alert" hidden></p><div id="feedback" aria-live="polite" hidden></div>
+          <div class="question-actions"><div class="actions-left"><button class="secondary" id="prev" type="button">← Wstecz</button><button class="secondary" id="next" type="button">Dalej →</button></div><div class="actions-right"><button class="primary" id="check" type="submit">Sprawdź odpowiedź</button></div></div>
+        </form>
+      </div>
+      <aside class="card sidebar" aria-label="Panel postępu"><h3>Postęp próby</h3><div class="score-tiles"><div class="score-tile"><span>Punkty</span><strong id="score">0</strong></div><div class="score-tile"><span>Sprawdzono</span><strong id="checked">0</strong></div></div><h3>Mapa pytań</h3><div id="navGrid" class="nav-grid"></div><div class="legend"><span><i class="good"></i> Poprawne</span><span><i class="bad"></i> Błędne</span><span><i class="draft"></i> Zapisane</span><span><i></i> Bez oceny</span></div><button class="secondary wide" type="button" id="finish">Zakończ próbę</button><p class="muted small">Ocenione odpowiedzi są zablokowane. Nieocenione, kompletne odpowiedzi zostaną sprawdzone przy zakończeniu.</p></aside>
+    </div>
+</section>
+<section id="results" hidden aria-labelledby="resultsTitle">
+    <div class="card result-header"><div><p class="eyebrow">Podsumowanie</p><h2 id="resultsTitle" tabindex="-1">Twój wynik</h2><p class="muted" id="resultText"></p><p id="resultAdvice"></p></div><div class="score-ring" id="scoreRing"><strong id="percent">0%</strong></div></div>
+    <div class="result-metrics"><div class="result-metric good">Poprawne<strong id="rGood">0</strong></div><div class="result-metric bad">Błędne<strong id="rBad">0</strong></div><div class="result-metric">Pominięte<strong id="rSkip">0</strong></div></div>
+    <div class="results-body"><section class="card"><h3>Wyniki według obszarów</h3><div id="topicResults"></div></section><section class="card"><h3>Utrwal wiedzę</h3><p class="muted small" id="retryText"></p><button type="button" class="primary wide" id="retryWrong">Powtórz błędne i pominięte</button><button type="button" class="secondary wide" style="margin-top:8px" id="retryAll">Rozpocznij nową próbę</button></section></div>
+    <section class="review"><div class="review-toolbar"><h2>Przegląd odpowiedzi</h2><label class="small muted">Pokaż <select id="reviewFilter"><option value="all">Wszystkie pytania</option><option value="wrong">Błędne i pominięte</option><option value="good">Poprawne</option></select></label></div><div id="reviewList"></div></section>
+</section>
+</main>
+<footer class="source-footer"><h3>Materiały do samodzielnej nauki</h3><a href="https://ocw.mit.edu/courses/22-51-quantum-theory-of-radiation-interactions-fall-2012/pages/lecture-notes/" target="_blank" rel="noopener">MIT OCW — formalizm, układy złożone i splątanie</a><a href="https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/pages/lecture-notes/" target="_blank" rel="noopener">MIT OCW — Quantum Physics I</a><a href="https://pi.math.cornell.edu/~hatcher/AT/AT.pdf" target="_blank" rel="noopener">A. Hatcher — Algebraic Topology (PDF)</a><a href="https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2016/3e3e804176b9c697b16abd811b5dfa89_MIT8_06S16_Supplementry.pdf#page=24" target="_blank" rel="noopener">R. L. Jaffe — efekt Aharonova–Bohma (PDF)</a><p>Quiz edukacyjny. Wszystkie odpowiedzi i obliczenia są przetwarzane lokalnie w przeglądarce.</p></footer>
+<script>
+"use strict";
+const TOPICS=[
+{id:"hilbert",name:"Przestrzenie Hilberta",short:"Hilbert",symbol:"ℋ",description:"Iloczyn skalarny, normy i pomiary"},
+{id:"operatory",name:"Operatory i komutatory",short:"Operatory",symbol:"[A,B]",description:"Hermitowskość i wartości oczekiwane"},
+{id:"schrodinger",name:"Równanie Schrödingera",short:"Ewolucja",symbol:"ψ(t)",description:"Ewolucja czasowa i widmo"},
+{id:"spin",name:"Spin i moment pędu",short:"Spin",symbol:"½",description:"Macierze Pauliego i pomiary spinu"},
+{id:"schmidt",name:"Splątanie i rząd Schmidta",short:"Splątanie",symbol:"⊗",description:"Stany złożone, SVD i redukcja"},
+{id:"ab",name:"Efekt Aharonova–Bohma i topologia",short:"Aharonov–Bohm",symbol:"π₁",description:"Homotopia, faza i potencjał wektorowy"}
+];
+const QUESTIONS=[
+{id:"h01",topic:"hilbert",type:"number",level:"Podstawowe",question:"Oblicz kwadrat normy wektora w ℂ³ ze standardowym iloczynem skalarnym.",formula:"ψ = (1, i, −2)ᵀ",unit:"‖ψ‖²",answer:6,tol:1e-8,answerText:"6",explanation:"Standardowy iloczyn skalarny jest zespolony; pierwsza składowa jest sprzęgana. Kwadrat normy to suma kwadratów modułów.",derivation:["‖ψ‖² = |1|² + |i|² + |−2|²","= 1 + 1 + 4 = 6."]},
+{id:"h02",topic:"hilbert",type:"single",level:"Podstawowe",question:"Która wartość iloczynu skalarnego jest poprawna? Przyjmij konwencję fizyczną (antyliniowość w pierwszym argumencie).",formula:"|ψ⟩ = (1, i)ᵀ/√2,   |φ⟩ = (i, 1)ᵀ/√2",options:["0","i","1","−i"],answer:0,explanation:"Wektory są ortogonalne. W bra ⟨ψ| należy sprzęgnąć i.",derivation:["⟨ψ|φ⟩ = ½(1, −i) · (i, 1)ᵀ","= ½(i − i) = 0."]},
+{id:"h03",topic:"hilbert",type:"multi",level:"Teoria",question:"Które stwierdzenia dotyczące zespolonej przestrzeni Hilberta są prawdziwe?",options:["Jest przestrzenią wektorową z iloczynem skalarnym, zupełną względem indukowanej normy.","Niezerowy wektor może zostać znormalizowany przez podzielenie przez swoją normę.","Każdy operator liniowy w nieskończenie wymiarowej przestrzeni Hilberta jest ograniczony.","Iloczyn skalarny spełnia nierówność Cauchy’ego–Schwarza."],answer:[0,1,3],explanation:"Zupełność, możliwość normalizacji niezerowego wektora oraz nierówność Cauchy’ego–Schwarza są podstawowymi własnościami. W przestrzeni nieskończenie wymiarowej występują nieograniczone operatory, np. operator pochodnej na odpowiedniej dziedzinie.",derivation:["|⟨ψ|φ⟩| ≤ ‖ψ‖ · ‖φ‖","ψ̂ = ψ/‖ψ‖, gdy ψ ≠ 0."]},
+{id:"h04",topic:"hilbert",type:"number",level:"Obliczeniowe",question:"Wykonujemy pomiar w ortonormalnej bazie {|0⟩, |1⟩}. Oblicz prawdopodobieństwo uzyskania wyniku odpowiadającego |1⟩.",formula:"|ψ⟩ = (√3/2)|0⟩ + (i/2)|1⟩",unit:"P(1), liczba od 0 do 1",answer:.25,tol:.000001,answerText:"1/4 = 0,25",explanation:"Reguła Borna mówi, że prawdopodobieństwo jest kwadratem modułu amplitudy, nie samą amplitudą.",derivation:["⟨1|ψ⟩ = i/2","P(1) = |i/2|² = 1/4."]},
+{id:"o01",topic:"operatory",type:"single",level:"Podstawowe",question:"Jaki jest komutator położenia i pędu w jednym wymiarze, na wspólnej odpowiedniej dziedzinie?",formula:"(Xψ)(x)=xψ(x),   (Pψ)(x)=−iℏ ψ′(x)",options:["[X,P] = 0","[X,P] = −iℏ I","[X,P] = iℏ I","[X,P] = ℏ² I"],answer:2,explanation:"Zastosuj oba iloczyny operatorów do gładkiej funkcji próbnej i użyj reguły iloczynu. Dziedzina musi pozwalać na oba złożenia.",derivation:["XPψ = −iℏ xψ′","PXψ = −iℏ(ψ + xψ′)","(XP−PX)ψ = iℏ ψ."]},
+{id:"o02",topic:"operatory",type:"match",level:"Teoria",question:"Dopasuj klasy operatorów działających na skończenie wymiarowej zespolonej przestrzeni Hilberta do najbardziej szczegółowej z podanych własności ich wartości własnych (każdej odpowiedzi użyj dokładnie raz).",rows:[{label:"Operator samosprzężony A = A†",answer:0},{label:"Operator unitarny U†U = I",answer:1},{label:"Rzut ortogonalny P² = P = P†",answer:2}],options:["Wszystkie wartości własne są rzeczywiste.","Każda wartość własna ma moduł 1.","Wartości własne należą do {0, 1}."],explanation:"Samosprzężoność daje rzeczywistość wartości własnych. Unitarność zachowuje normy. Dla rzutu równanie P²=P prowadzi do λ²=λ.",derivation:["λ = λ*","‖Uv‖=‖v‖ ⇒ |λ|=1","Pv=λv ⇒ P²v=λ²v=λv."]},
+{id:"o03",topic:"operatory",type:"number",level:"Obliczeniowe",question:"Oblicz wartość oczekiwaną obserwabli A w podanym stanie znormalizowanym.",formula:"A = diag(−2, 4),   |ψ⟩ = (1/√3, √(2/3))ᵀ",unit:"⟨A⟩",answer:2,tol:1e-8,answerText:"2",explanation:"Wartość oczekiwana to średnia ważona wartości własnych, z wagami równymi prawdopodobieństwom ich pomiaru.",derivation:["⟨A⟩ = ⟨ψ|A|ψ⟩","= (−2)·(1/3) + 4·(2/3) = 2."]},
+{id:"o04",topic:"operatory",type:"multi",level:"Zaawansowane",question:"Niech A i B będą samosprzężonymi macierzami na skończenie wymiarowej przestrzeni Hilberta. Które twierdzenia są prawdziwe?",options:["A+B jest samosprzężony.","Komutator [A,B] jest antyhermitowski.","Iloczyn AB jest zawsze samosprzężony.","Jeśli AB=BA, istnieje wspólna baza ortonormalna wektorów własnych A i B."],answer:[0,1,3],explanation:"Sprzężenie odwraca kolejność czynników. Iloczyn samosprzężonych macierzy jest samosprzężony wtedy i tylko wtedy, gdy komutują. Komutujące macierze samosprzężone można jednocześnie diagonalizować unitarnie.",derivation:["(AB)† = BA","[A,B]† = BA−AB = −[A,B]","AB=BA ⇒ wspólna baza własna."]},
+{id:"t01",topic:"schrodinger",type:"single",level:"Podstawowe",question:"Hamiltonian H nie zależy od czasu, a |φ⟩ jest jego znormalizowanym stanem własnym o energii E ≠ 0. Który stan rozwiązuje równanie Schrödingera z warunkiem początkowym |ψ(0)⟩=|φ⟩?",options:["exp(−iEt/ℏ) |φ⟩","exp(iEt/ℏ) |φ⟩","exp(−Et/ℏ) |φ⟩","tE |φ⟩"],answer:0,explanation:"Zapis wykładnika oznacza exp(−iEt/ℏ). Czynnik fazowy ma moduł 1, więc gęstość prawdopodobieństwa stanu własnego nie zmienia się z czasem.",derivation:["iℏ ∂ₜ|ψ⟩ = H|ψ⟩","H|φ⟩ = E|φ⟩","|ψ(t)⟩ = exp(−iEt/ℏ)|φ⟩."]},
+{id:"t02",topic:"schrodinger",type:"number",level:"Obliczeniowe",question:"W nieskończonej jednowymiarowej studni potencjału o szerokości L energia stanu własnego n wynosi Eₙ = n²π²ℏ²/(2mL²). Ile wynosi stosunek E₃/E₁?",unit:"E₃/E₁",answer:9,tol:1e-8,answerText:"9",explanation:"Energia zależy kwadratowo od liczby kwantowej n.",derivation:["E₃/E₁ = 3²/1² = 9."]},
+{id:"t03",topic:"schrodinger",type:"number",level:"Obliczeniowe",question:"Stan jest superpozycją stanów własnych o energiach E₁ i E₂. Początkowa faza względna c₂ względem c₁ jest zerowa. Dla E₂−E₁ = 2ℏω i t = π/(2ω) oblicz Δα/π bez redukowania fazy modulo 2π.",formula:"cⱼ(t) = cⱼ(0) exp(−iEⱼt/ℏ)",unit:"Δα/π",answer:-1,tol:1e-8,answerText:"−1",explanation:"Faza względna to arg(c₂)−arg(c₁). Jej znak wynika z ujemnego wykładnika w ewolucji Schrödingera. Wyniki −π i +π są równoważne modulo 2π, ale pytanie dotyczy fazy nieredukowanej.",derivation:["Δα = −(E₂−E₁)t/ℏ","= −2ω · π/(2ω) = −π."]},
+{id:"t04",topic:"schrodinger",type:"multi",level:"Teoria",question:"Załóżmy zamknięty układ o skończenie wymiarowej przestrzeni Hilberta i samosprzężonym, niezależnym od czasu Hamiltonianie H. Które wielkości są zawsze zachowane podczas ewolucji unitarnej?",options:["Norma stanu ‖ψ(t)‖","Wartość oczekiwana energii ⟨H⟩","Prawdopodobieństwa wyników pomiaru energii","Wartość oczekiwana położenia ⟨X⟩ dla dowolnego H"],answer:[0,1,2],explanation:"Ewolucja unitarna zachowuje normę. Dla stałego H operator ewolucji komutuje z H, więc zachowuje energię i rozkład prawdopodobieństwa jej wyników. Położenie nie musi komutować z Hamiltonianem.",derivation:["U(t)=exp(−iHt/ℏ), U†U=I","U†HU=H","d⟨X⟩/dt=(i/ℏ)⟨[H,X]⟩ dla X bez jawnej zależności od t."]},
+{id:"s01",topic:"spin",type:"single",level:"Podstawowe",question:"Który komutator operatorów spinu jest poprawny?",formula:"Sⱼ = (ℏ/2)σⱼ",options:["[Sₓ,Sᵧ] = iℏ S_z","[Sₓ,Sᵧ] = −iℏ S_z","[Sₓ,Sᵧ] = 0","[Sₓ,Sᵧ] = 2iℏ S_z"],answer:0,explanation:"Macierze Pauliego spełniają [σₓ,σᵧ]=2iσ_z. Podstawienie Sⱼ=ℏσⱼ/2 daje relację algebry momentu pędu.",derivation:["[Sₓ,Sᵧ]=(ℏ²/4)·2iσ_z","= iℏ S_z."]},
+{id:"s02",topic:"spin",type:"match",level:"Obliczeniowe",question:"Spin ½ przygotowano w stanie |+z⟩. Dopasuj kierunek pomiaru do prawdopodobieństwa wyniku +ℏ/2.",rows:[{label:"Oś +z",answer:0},{label:"Oś +x",answer:1},{label:"Oś −z",answer:2},{label:"Oś tworząca kąt 60° z +z",answer:3}],options:["1","1/2","0","3/4"],explanation:"Stan |+z⟩ ma wektor Blocha r=(0,0,1). Dla pomiaru wzdłuż jednostkowego wektora n̂ prawdopodobieństwo wynosi (1+r·n̂)/2.",derivation:["P₊(θ) = (1+cos θ)/2 = cos²(θ/2)","Dla θ=60°: (1+1/2)/2 = 3/4."]},
+{id:"s03",topic:"spin",type:"number",level:"Obliczeniowe",question:"Dla spinu ½ oblicz wartość własną S² w jednostkach ℏ², czyli liczbę s(s+1).",formula:"S²|s,m⟩ = ℏ²s(s+1)|s,m⟩",unit:"S²/ℏ² (wartość własna)",answer:.75,tol:1e-8,answerText:"3/4",explanation:"Liczba kwantowa spinu wynosi s=1/2. Oba stany własne S_z należą do tej samej reprezentacji spinu.",derivation:["s(s+1) = (1/2)(3/2) = 3/4."]},
+{id:"s04",topic:"spin",type:"number",level:"Obliczeniowe",question:"Oblicz częstotliwość Larmora elektronu w jednorodnym polu B = 2,00 mT. Użyj |γₑ| = 1,76·10¹¹ rad·s⁻¹·T⁻¹. Podaj wynik w MHz (tolerancja ±0,15 MHz).",formula:"ωᴸ = |γₑ|B,   fᴸ = ωᴸ/(2π)",unit:"fᴸ [MHz]",answer:56.02253997,tol:.15,answerText:"około 56,02 MHz",explanation:"Przelicz pole na tesle i częstotliwość kątową na częstotliwość w cyklach na sekundę. Znak γ określa kierunek precesji, a tutaj liczymy dodatnią częstotliwość.",derivation:["B = 2,00·10⁻³ T","ωᴸ = 3,52·10⁸ rad/s","fᴸ = (3,52·10⁸)/(2π) Hz ≈ 56,02 MHz."]},
+{id:"e01",topic:"schmidt",type:"number",level:"Obliczeniowe",question:"Oblicz rząd Schmidta czystego stanu dwóch kubitów, zapisanego za pomocą macierzy współczynników C w bazie produktowej.",formula:"|ψ⟩ = ⅕ (|00⟩ + 2|01⟩ + 2|10⟩ + 4|11⟩)",unit:"rząd Schmidta",answer:1,tol:1e-8,answerText:"1",explanation:"Rząd Schmidta jest równy rzędowi macierzy współczynników. Wiersz drugi jest dwukrotnością pierwszego. Stan jest separowalny.",derivation:["C = ⅕ [[1,2],[2,4]]","det C = 0, ale C ≠ 0 ⇒ rank C=1","|ψ⟩ = [(|0⟩+2|1⟩)/√5] ⊗ [(|0⟩+2|1⟩)/√5]."]},
+{id:"e02",topic:"schmidt",type:"number",level:"Obliczeniowe",question:"Jaki jest rząd Schmidta podanego stanu? Zwróć uwagę na zespolone współczynniki.",formula:"|ψ⟩ = ½ (|00⟩ + i|01⟩ + i|10⟩ + |11⟩)",unit:"rząd Schmidta",answer:2,tol:1e-8,answerText:"2",explanation:"Wyznacznik macierzy współczynników jest niezerowy. Ponadto C C† = I/2, zatem oba współczynniki Schmidta wynoszą 1/√2. Stan jest maksymalnie splątany dla dwóch kubitów.",derivation:["C = ½ [[1,i],[i,1]]","det C = ¼(1−i²) = ½ ≠ 0","rank C = 2."]},
+{id:"e03",topic:"schmidt",type:"multi",level:"Zaawansowane",question:"Które stwierdzenia są prawdziwe dla znormalizowanego czystego stanu dwudzielnego |ψ⟩ ∈ ℋ_A ⊗ ℋ_B w skończonych wymiarach?",options:["Stan jest separowalny wtedy i tylko wtedy, gdy rząd Schmidta wynosi 1.","Rząd Schmidta jest równy liczbie niezerowych wartości singularnych macierzy współczynników.","Kwadraty współczynników Schmidta są niezerowymi wartościami własnymi zredukowanych macierzy gęstości.","Lokalne transformacje unitarne U_A⊗U_B mogą zmienić rząd Schmidta."],answer:[0,1,2],explanation:"Rozkład Schmidta jest konsekwencją SVD macierzy współczynników. Lokalne operatory unitarne zmieniają bazy, zachowując wartości singularne, rząd i entropię splątania.",derivation:["|ψ⟩ = Σⱼ sⱼ|uⱼ⟩|vⱼ⟩, sⱼ>0, Σⱼ sⱼ²=1","ρ_A = Σⱼ sⱼ² |uⱼ⟩⟨uⱼ|","ρ_B = Σⱼ sⱼ² |vⱼ⟩⟨vⱼ|."]},
+{id:"e04",topic:"schmidt",type:"number",level:"Zaawansowane",question:"Oblicz czystość Tr(ρ_A²) zredukowanego stanu pierwszego kubitu.",formula:"|ψ⟩ = (√3/2)|00⟩ + (1/2)|11⟩,   ρ_A = Tr_B(|ψ⟩⟨ψ|)",unit:"Tr(ρ_A²)",answer:.625,tol:1e-6,answerText:"5/8 = 0,625",explanation:"Ślad częściowy usuwa wyrazy mieszane, ponieważ ⟨0|1⟩=0. Zredukowany stan ma wartości własne 3/4 oraz 1/4.",derivation:["ρ_A = (3/4)|0⟩⟨0| + (1/4)|1⟩⟨1|","Tr(ρ_A²) = (3/4)²+(1/4)² = 10/16 = 5/8."]},
+{id:"e05",topic:"schmidt",type:"single",level:"Zaawansowane",question:"W której odpowiedzi współczynniki Schmidta stanu są podane poprawnie, w kolejności nierosnącej?",formula:"|ψ⟩ = (√3/2)|00⟩ + (i/2)|11⟩",options:["(3/4, 1/4)","(√3/2, 1/2)","(√3/2, i/2)","(1/√2, 1/√2)"],answer:1,explanation:"Współczynniki Schmidta są nieujemnymi liczbami rzeczywistymi. Fazę i można włączyć do jednego z wektorów bazy Schmidta. Liczby 3/4,1/4 to kwadraty współczynników, nie same współczynniki.",derivation:["|u₁⟩=|0⟩, |v₁⟩=|0⟩","|u₂⟩=|1⟩, |v₂⟩=i|1⟩","s₁=√3/2, s₂=1/2."]},
+{id:"e06",topic:"schmidt",type:"number",level:"Obliczeniowe",question:"Oblicz entropię splątania stanu Bella, używając logarytmu o podstawie 2.",formula:"|Φ⁺⟩ = (|00⟩ + |11⟩)/√2,   S(ρ_A) = −Tr(ρ_A log₂ ρ_A)",unit:"S(ρ_A) [bity]",answer:1,tol:1e-8,answerText:"1 bit",explanation:"Stan globalny jest czysty, ale stan zredukowany jest maksymalnie mieszany. Entropia zredukowanej macierzy gęstości mierzy splątanie czystego stanu dwudzielnego.",derivation:["ρ_A = I₂/2","S = −2·(1/2)log₂(1/2) = 1 bit."]},
+{id:"e07",topic:"schmidt",type:"match",level:"Zaawansowane",question:"Dopasuj każdy czysty stan dwudzielny do jego rzędu Schmidta.",rows:[{label:"(|00⟩+|01⟩+|10⟩+|11⟩)/2",answer:0},{label:"(|00⟩+|11⟩)/√2",answer:1},{label:"(|00⟩+|11⟩+|22⟩)/√3",answer:2}],options:["1 — stan produktowy","2","3"],explanation:"Pierwszy stan rozkłada się na iloczyn |+⟩⊗|+⟩. Pozostałe są już zapisane w ortonormalnych bazach Schmidta; niezerowe wyrazy są odpowiednio dwa i trzy.",derivation:["(|0⟩+|1⟩)/√2 ⊗ (|0⟩+|1⟩)/√2","s(Φ₂)=(1/√2,1/√2)","s(Φ₃)=(1/√3,1/√3,1/√3)."]},
+{id:"e08",topic:"schmidt",type:"single",level:"Zaawansowane",question:"Czy poniższa mieszana macierz gęstości dwóch kubitów opisuje stan splątany?",formula:"ρ = ½|00⟩⟨00| + ½|11⟩⟨11|",options:["Tak, ponieważ rank ρ = 2.","Tak, ponieważ wyniki pomiarów kubitów są skorelowane.","Nie, ponieważ ρ jest wypukłą kombinacją stanów produktowych.","Nie, ponieważ oba stany zredukowane są czyste."],answer:2,explanation:"Korelacja nie jest automatycznie splątaniem. Stan mieszany jest separowalny, jeśli można go zapisać jako wypukłą kombinację produktowych macierzy gęstości. Rząd całkowitej ρ nie jest rzędem Schmidta czystego wektora.",derivation:["ρ = ½(ρ₀⊗ρ₀) + ½(ρ₁⊗ρ₁), ρⱼ=|j⟩⟨j|","ρ_A=ρ_B=I₂/2 — lokalne stany mieszane, lecz brak splątania globalnego."]},
+{id:"ab01",topic:"ab",type:"single",level:"Teoria",question:"Jaka jest grupa podstawowa płaszczyzny z usuniętym początkiem układu współrzędnych?",formula:"X = ℝ² ∖ {(0,0)},   x₀ ∈ X",options:["Grupa trywialna","ℤ","ℤ × ℤ","ℤ/2ℤ"],answer:1,explanation:"Płaszczyzna z usuniętym punktem ma okrąg jako retrakt deformacyjny. Jej grupa podstawowa jest więc izomorficzna z π₁(S¹) ≅ ℤ. Elementem jest liczba nawinięć orientowanej pętli.",derivation:["ℝ² ∖ {0} ≃ S¹","π₁(X,x₀) ≅ π₁(S¹) ≅ ℤ."]},
+{id:"ab02",topic:"ab",type:"match",level:"Teoria",question:"Dopasuj przestrzenie łukowo spójne do ich grup podstawowych (z dokładnością do izomorfizmu).",rows:[{label:"ℝ²",answer:0},{label:"S¹",answer:1},{label:"S¹ × S¹ (torus)",answer:2},{label:"S²",answer:0}],options:["Grupa trywialna","ℤ","ℤ × ℤ"],explanation:"ℝ² jest ściągalna, S² jest jednospójna. Okrąg ma jedną liczbę nawinięć, a grupa podstawowa iloczynu przestrzeni jest iloczynem ich grup podstawowych.",derivation:["π₁(S¹)=ℤ","π₁(S¹×S¹) ≅ ℤ×ℤ","π₁(ℝ²) = π₁(S²) = {e}."]},
+{id:"ab03",topic:"ab",type:"multi",level:"Zaawansowane",question:"Rozważ idealizowany magnetyczny efekt Aharonova–Bohma: poza nieskończenie długim, nieprzenikalnym solenoidem B=0. Które twierdzenia są prawdziwe?",options:["W dostępnym obszarze ∇×A=0.","Potencjał A musi być globalnie gradientem jednowartościowej funkcji skalarnej w całym dostępnym obszarze.","Całka ∮ A·dl po zamkniętej drodze może być niezerowa.","Przesunięcie prążków interferencyjnych zależy od strumienia magnetycznego (modulo okres fazy)."],answer:[0,2,3],explanation:"Lokalna bezwirowość nie implikuje globalnej dokładności na przestrzeni wielospójnej. Zamknięta droga okrążająca solenoid nie ogranicza powierzchni leżącej w całości w obszarze dostępnym. Strumień może zmieniać fazę względną mimo braku lokalnego B na drogach.",derivation:["B = ∇×A = 0 lokalnie","∮ A·dl = nΦ_B","Δφ = (q/ℏ) nΦ_B (mod 2π)."]},
+{id:"ab04",topic:"ab",type:"number",level:"Obliczeniowe",question:"Elektron o ładunku q=−e wykonuje dwukrotne nawinięcie w dodatniej orientacji wokół solenoidu. Strumień zgodny z tą orientacją wynosi Φ_B=h/(4e). Oblicz Δφ/π bez redukcji modulo 2π.",formula:"Δφ = (q/ℏ) nΦ_B,   h=2πℏ",unit:"Δφ/π",answer:-1,tol:1e-8,answerText:"−1",explanation:"Dodatnia liczba nawinięć wynosi n=2; znak fazy pochodzi od ujemnego ładunku elektronu. Niezredukowana faza to −π.",derivation:["Δφ = (−e/ℏ)·2·h/(4e)","= −h/(2ℏ) = −π."]},
+{id:"ab05",topic:"ab",type:"single",level:"Obliczeniowe",question:"Dla pętli o liczbie nawinięć n=1 i cząstki o niezerowym ładunku q jaka najmniejsza dodatnia zmiana strumienia pozostawia czynnik fazowy exp(iqΦ_B/ℏ) bez zmian?",options:["ℏ/|q|","h/(2|q|)","h/|q|","2h/|q|"],answer:2,explanation:"Faza jest określona modulo 2π. Szukamy najmniejszej dodatniej zmiany strumienia, dla której qΔΦ/ℏ = ±2π.",derivation:["|q|ΔΦ/ℏ=2π","ΔΦ=2πℏ/|q|=h/|q|."]},
+{id:"ab06",topic:"ab",type:"multi",level:"Zaawansowane",question:"W dostępnym przekroju przestrzeni wokół idealnego solenoidu dwie pętle o ustalonym wspólnym punkcie bazowym mają liczby nawinięć n₁=2 i n₂=−1. Które stwierdzenia są prawdziwe?",options:["Sklejenie pętli ma liczbę nawinięć 1.","Pętle są homotopijne względem końców.","Pętla odwrotna do pierwszej ma liczbę nawinięć −2.","Przy tym samym strumieniu całki ∮A·dl zależą od liczby nawinięć, a nie od szczegółowego kształtu pętli."],answer:[0,2,3],explanation:"W izomorfizmie π₁(X)≅ℤ sklejanie odpowiada dodawaniu, a odwrócenie drogi — zmianie znaku. Klasy homotopii są różne, gdy liczby nawinięć są różne. Dla idealnego potencjału magnetycznego holonomia zależy od liczby nawinięć i strumienia.",derivation:["n(γ₁·γ₂)=2+(−1)=1","n(γ₁⁻¹)=−2","∮_γ A·dl = n(γ)Φ_B."]}
+];
+const $=id=>document.getElementById(id);
+const topicById=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const typeNames={single:"Jednokrotny wybór",multi:"Wielokrotny wybór",number:"Odpowiedź liczbowa",match:"Dopasowanie"};
+const instructions={single:"Wybierz jedną odpowiedź.",multi:"Zaznacz wszystkie poprawne odpowiedzi.",number:"Wpisz liczbę. Możesz użyć przecinka, kropki lub ułamka (np. 1/4).",match:"Dopasuj odpowiedź do każdego wiersza. Odpowiedzi mogą się powtarzać."};
+let entries=[], current=0, shuffleMode=true, screen="welcome";
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function shuffled(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function parseNumber(s){
+  if(typeof s!=="string" && typeof s!=="number")return NaN;
+  const raw=String(s).trim().replace(/−/g,"-").replace(/,/g,".");
+  const parts=raw.split("/").map(x=>x.trim());
+  const re=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+  if(parts.length>2||!parts.every(p=>re.test(p)))return NaN;
+  const nums=parts.map(Number);if(!nums.every(Number.isFinite)||nums[1]===0)return NaN;
+  const val=parts.length===2?nums[0]/nums[1]:nums[0];return Number.isFinite(val)?val:NaN;
+}
+function hasIndex(q,a){return Number.isInteger(a)&&a>=0&&a<q.options.length;}
+function complete(q,a){
+  if(q.type==="number")return Number.isFinite(parseNumber(a));
+  if(q.type==="single")return hasIndex(q,a);
+  if(q.type==="multi")return Array.isArray(a)&&a.length>0&&a.every(v=>hasIndex(q,v));
+  return Array.isArray(a)&&a.length===q.rows.length&&a.every(v=>hasIndex(q,v));
+}
+function grade(q,a){
+  if(!complete(q,a))return false;
+  if(q.type==="number")return Math.abs(parseNumber(a)-q.answer)<=(q.tol??1e-8);
+  if(q.type==="single")return a===q.answer;
+  if(q.type==="multi")return a.length===q.answer.length&&q.answer.every(i=>a.includes(i));
+  return q.rows.every((row,i)=>row.answer===a[i]);
+}
+function correctAnswer(q){return q.type==="match"?q.rows.map(row=>row.answer):q.answer;}
+function formatAnswer(q,a,solution=false){
+  if(solution&&q.type==="number")return q.answerText||String(q.answer);
+  if(q.type==="number")return String(a??"").trim()||"—";
+  if(q.type==="single")return q.options[a]??"—";
+  if(q.type==="multi")return Array.isArray(a)&&a.length?a.map(i=>q.options[i]).join("; "):"—";
+  return q.rows.map((r,i)=>r.label+" → "+(q.options[a?.[i]]??"—")).join("; ");
+}
+function newEntry(q){
+  const indices=(q.options||[]).map((_,i)=>i);
+  return {q,order:shuffleMode?shuffled(indices):indices,answer:q.type==="multi"?[]:q.type==="match"?q.rows.map(()=>null):q.type==="number"?"":null,status:"draft"};
+}
+function count(status){return entries.filter(e=>e.status===status).length;}
+function dirty(e){return e.q.type==="match"?e.answer.some(v=>v!==null):e.q.type==="multi"?e.answer.length>0:e.answer!==null&&String(e.answer).trim()!=="";}
+function showScreen(name){
+  screen=name;
+  for(const [id,n] of [["welcome","welcome"],["testView","test"],["results","results"]])$(id).hidden=n!==name;
+  $("topRestart").hidden=name==="welcome";
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function start(list){
+  entries=(shuffleMode?shuffled(list):list).map(newEntry);current=0;showScreen("test");renderQuestion(true);
+}
+function startNew(){
+  shuffleMode=$("shuffle").checked;
+  const length=Number(document.querySelector('input[name="length"]:checked').value);
+  let list=QUESTIONS;
+  if(length===15){const selected=new Set(shuffled(QUESTIONS).slice(0,15));list=QUESTIONS.filter(q=>selected.has(q));}
+  start(list);
+}
+function returnHome(){
+  if(screen==="test"&&entries.some(e=>dirty(e)||e.status!=="draft")&&!window.confirm("Przerwać bieżącą próbę? Jej wynik zostanie utracony."))return;
+  entries=[];showScreen("welcome");$("startBtn").focus();
+}
+function updateProgress(){
+  const n=entries.length,good=count("good"),bad=count("bad"),done=good+bad;
+  $("score").textContent=good+" / "+n;$("checked").textContent=done+" / "+n;
+  $("qCounter").textContent="Pytanie "+(current+1)+" / "+n;
+  $("progressLabel").textContent="Sprawdzono "+done+" z "+n;
+  $("progressFill").style.width=(n?done/n*100:0)+"%";
+  $("progressBar").setAttribute("aria-valuemax",n);$("progressBar").setAttribute("aria-valuenow",done);
+  const grid=$("navGrid");grid.replaceChildren();
+  entries.forEach((e,i)=>{
+    const btn=el("button","nav-btn"+(i===current?" current":"")+(e.status==="good"?" done-good":e.status==="bad"?" done-bad":dirty(e)?" draft":""),String(i+1));
+    btn.type="button";btn.setAttribute("aria-label","Pytanie "+(i+1)+": "+(e.status==="good"?"poprawne":e.status==="bad"?"błędne":dirty(e)?"zapisane":"bez odpowiedzi"));
+    if(i===current)btn.setAttribute("aria-current","step");
+    btn.addEventListener("click",()=>{current=i;renderQuestion(true);});grid.append(btn);
+  });
+}
+function clearValidation(){$("validation").hidden=true;$("validation").textContent="";}
+function changed(){clearValidation();updateProgress();}
+function renderAnswers(e){
+  const q=e.q,locked=e.status!=="draft",target=$("answers");target.replaceChildren();
+  if(q.type==="single"||q.type==="multi"){
+    const correct=q.type==="single"?[q.answer]:q.answer;
+    for(const i of e.order){
+      const chosen=q.type==="single"?e.answer===i:e.answer.includes(i);
+      const option=el("label","answer-option"+(locked?" locked":"")+(locked&&correct.includes(i)?" correct":locked&&chosen?" wrong":""));
+      const input=el("input");input.type=q.type==="single"?"radio":"checkbox";input.name="answer";input.value=String(i);input.checked=chosen;input.disabled=locked;
+      const label=el("span","",q.options[i]);
+      if(locked&&(correct.includes(i)||chosen))label.append(el("small","option-status",correct.includes(i)?"Poprawna":"Błędna"));
+      input.addEventListener("change",()=>{if(q.type==="single")e.answer=i;else if(input.checked)e.answer=[...e.answer,i];else e.answer=e.answer.filter(j=>j!==i);changed();});
+      option.append(input,label);target.append(option);
+    }
+  }else if(q.type==="number"){
+    const box=el("div"),label=el("label","numeric-label",q.unit||"Wynik");label.htmlFor="numericInput";
+    const input=el("input","number-box");input.id="numericInput";input.type="text";input.inputMode="decimal";input.autocomplete="off";input.placeholder="np. 0,25 lub 1/4";input.value=e.answer;input.disabled=locked;
+    input.addEventListener("input",()=>{e.answer=input.value;changed();});
+    box.append(label,input);target.append(box,el("p","number-help","Wpisz wartość liczbową bez jednostki. Zwróć uwagę na wielkość podaną nad polem."));
+  }else{
+    q.rows.forEach((r,j)=>{
+      const row=el("div","match-row"+(locked?(e.answer[j]===r.answer?" correct":" wrong"):""));
+      const label=el("label","",r.label);label.htmlFor="match"+j;const select=el("select");select.id="match"+j;select.disabled=locked;
+      const blank=el("option","","— Wybierz —");blank.value="";select.append(blank);
+      for(const i of e.order){const o=el("option","",q.options[i]);o.value=String(i);select.append(o);}
+      select.value=e.answer[j]===null?"":String(e.answer[j]);select.addEventListener("change",()=>{e.answer[j]=select.value===""?null:Number(select.value);changed();});
+      row.append(label,select);
+      if(locked&&e.answer[j]!==r.answer)row.append(el("small","match-detail","Poprawnie: "+q.options[r.answer]));
+      target.append(row);
+    });
+  }
+}
+function solutionContent(target,q,e){
+  if(e)target.append(el("p","","Twoja odpowiedź: "+formatAnswer(q,e.answer)));
+  target.append(el("p","","Poprawna odpowiedź: "+formatAnswer(q,correctAnswer(q),true)));
+  target.append(el("p","",q.explanation));
+  if(q.derivation?.length){
+    const steps=el("div","derivation");q.derivation.forEach(line=>steps.append(el("div","",line)));target.append(steps);
+  }
+}
+function renderQuestion(focus=false){
+  const e=entries[current],q=e.q;
+  $("qMeta").replaceChildren(el("span","pill",topicById[q.topic].name),el("span","pill",typeNames[q.type]),el("span","pill",q.level));
+  $("qTitle").textContent=q.question;
+  $("qFormula").hidden=!q.formula;$("qFormula").textContent=q.formula||"";
+  $("qInstructions").textContent=instructions[q.type];clearValidation();renderAnswers(e);
+  const locked=e.status!=="draft";
+  $("feedback").replaceChildren();$("feedback").hidden=!locked;
+  if(locked){
+    const msg=el("div","feedback "+(e.status==="good"?"good":"bad"));
+    msg.append(el("h3","",e.status==="good"?"✓ Poprawna odpowiedź · 1 punkt":"Niepoprawna odpowiedź · 0 punktów"));solutionContent(msg,q,e);$("feedback").append(msg);
+  }
+  $("check").disabled=locked;$("check").textContent=locked?"Oceniono":"Sprawdź odpowiedź";
+  $("prev").disabled=current===0;$("next").textContent=current===entries.length-1?"Zakończ →":"Dalej →";
+  updateProgress();
+  if(focus){$("qTitle").focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});}
+}
+function checkCurrent(){
+  const e=entries[current];if(e.status!=="draft")return;
+  if(!complete(e.q,e.answer)){
+    $("validation").hidden=false;$("validation").textContent=e.q.type==="number"?"Wpisz poprawną, skończoną liczbę (np. 1/2 lub 0,5).":e.q.type==="match"?"Uzupełnij wszystkie dopasowania.":"Najpierw wybierz odpowiedź.";return;
+  }
+  e.status=grade(e.q,e.answer)?"good":"bad";renderQuestion();
+}
+function finish(){
+  const pending=entries.filter(e=>e.status==="draft"&&!complete(e.q,e.answer)).length;
+  if(pending&&!window.confirm("Pozostało "+pending+" nieuzupełnionych pytań. Zakończyć i zaliczyć je jako pominięte?"))return;
+  entries.forEach(e=>{if(e.status==="draft")e.status=!complete(e.q,e.answer)?"skipped":grade(e.q,e.answer)?"good":"bad";});
+  renderResults();
+}
+function renderReview(){
+  const filter=$("reviewFilter").value,root=$("reviewList");root.replaceChildren();
+  entries.forEach((e,i)=>{
+    if(filter==="good"&&e.status!=="good"||filter==="wrong"&&e.status==="good")return;
+    const d=el("details","review-item "+e.status),status=e.status==="good"?"Poprawnie":e.status==="bad"?"Błędnie":"Pominięto";
+    d.append(el("summary","",(i+1)+". "+e.q.question+" — "+status));
+    const body=el("div","review-body");if(e.q.formula)body.append(el("div","formula",e.q.formula));
+    solutionContent(body,e.q,e);d.append(body);root.append(d);
+  });
+  if(!root.children.length)root.append(el("p","muted","Brak pytań w tej kategorii."));
+}
+function renderResults(){
+  const n=entries.length,g=count("good"),b=count("bad"),s=count("skipped"),pct=Math.round(g/n*100);
+  showScreen("results");$("percent").textContent=pct+"%";$("scoreRing").style.setProperty("--progress",(g/n*360)+"deg");
+  $("resultText").textContent=g+" z "+n+" możliwych punktów.";
+  $("resultAdvice").textContent=pct===100?"Znakomicie! Wszystkie odpowiedzi są poprawne.":pct>=75?"Bardzo dobry wynik. Przeanalizuj pozostałe pytania.":pct>=50?"Dobra próba — wróć do zagadnień, w których wystąpiły błędy.":"Warto przejrzeć rozwiązania i powtórzyć materiał.";
+  $("rGood").textContent=g;$("rBad").textContent=b;$("rSkip").textContent=s;
+  const container=$("topicResults");container.replaceChildren();
+  for(const t of TOPICS){
+    const group=entries.filter(e=>e.q.topic===t.id);if(!group.length)continue;
+    const good=group.filter(e=>e.status==="good").length;
+    const item=el("div","topic-result"),line=el("div","topic-result-line");line.append(el("span","",t.name),el("strong","",good+" / "+group.length));
+    const track=el("div","progress-track"),fill=el("i");fill.style.width=good/group.length*100+"%";track.append(fill);item.append(line,track);container.append(item);
+  }
+  $("retryText").textContent=b+s?"Do powtórzenia: "+(b+s)+" pytań. Możesz zacząć od tych, z którymi były trudności.":"Nie ma pytań wymagających powtórzenia.";
+  $("retryWrong").disabled=b+s===0;$("reviewFilter").value="all";renderReview();$("resultsTitle").focus({preventScroll:true});
+}
+function init(){
+  for(const t of TOPICS){
+    const card=el("div","topic"),symbol=el("div","topic-symbol",t.symbol),content=el("div");
+    content.append(el("strong","",t.name),el("p","",t.description+" · "+QUESTIONS.filter(q=>q.topic===t.id).length+" pytań"));card.append(symbol,content);$("topicCards").append(card);
+  }
+  $("startBtn").addEventListener("click",startNew);
+  $("answerForm").addEventListener("submit",event=>{event.preventDefault();checkCurrent();});
+  $("prev").addEventListener("click",()=>{if(current>0){current--;renderQuestion(true);}});
+  $("next").addEventListener("click",()=>{if(current<entries.length-1){current++;renderQuestion(true);}else finish();});
+  $("finish").addEventListener("click",finish);
+  $("topRestart").addEventListener("click",returnHome);$("homeLink").addEventListener("click",ev=>{ev.preventDefault();returnHome();});
+  $("retryWrong").addEventListener("click",()=>{const wrong=entries.filter(e=>e.status!=="good").map(e=>e.q);if(wrong.length)start(wrong);});
+  $("retryAll").addEventListener("click",returnHome);$("reviewFilter").addEventListener("change",renderReview);
+}
+init();
+
+</script>
+</body>
+</html>
